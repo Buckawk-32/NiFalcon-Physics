@@ -1,9 +1,9 @@
-#ifndef DEVICEWRAPPER_H
-#define DEVICEWRAPPER_H
+#ifndef FALCONWRAPPER_H 
+#define FALCONWRAPPER_H
 
 #include "falcon/core/FalconDevice.h"
 #include "falcon/firmware/FalconFirmwareNovintSDK.h"
-#include "physicsWrapper.h"
+#include "physics/physicsWrapper.h"
 #include <array>
 #include <cstddef>
 #include <falcon/core/FalconCore.h>
@@ -14,7 +14,7 @@
 
 
 
-class DeviceWrapper {
+class FalconWrapper {
     private:
         std::shared_ptr<libnifalcon::FalconDevice> m_dev;
         std::shared_ptr<libnifalcon::FalconFirmware> m_firmware;
@@ -28,18 +28,20 @@ class DeviceWrapper {
         bool isIntialSetupComplete = false;
 
     public:
-        DeviceWrapper(const std::shared_ptr<libnifalcon::FalconDevice>& dev);
-        ~DeviceWrapper();
+        FalconWrapper(const std::shared_ptr<libnifalcon::FalconDevice>& dev);
+        ~FalconWrapper();
+
+        bool getIntialSetupComplete();
 
         void setFirmwareType();
         void findFalcons();
         void loadFalconsFirmware();
 
-        void runLEDTest();
-        void runKinematicLoopTest();
-        void runFullTest();
-        void runForceTest(); 
+        void runInitLEDTest();
+        void runInitKinematicLoopTest();
+        void runInitFullTest();
+        void runInitForceTest(); 
 };
 
 
- #endif // !DEVICEWRAPPER_H
+ #endif // !FALCONWRAPPER_H

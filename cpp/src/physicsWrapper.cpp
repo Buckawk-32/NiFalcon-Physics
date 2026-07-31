@@ -1,5 +1,5 @@
 #include "physicsWrapper.h"
-#include "intialSetup.h"
+#include "deviceWrapper.h"
 #include <falcon/core/FalconDevice.h>
 #include <memory>
 
