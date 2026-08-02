@@ -1,4 +1,5 @@
 #include "falconWrapper.h"
+#include <falcon/core/FalconDevice.h>
 
 using namespace libnifalcon;
 using namespace std;
